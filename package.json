@@ -1,0 +1,40 @@
+{
+  "name": "stock-market-agent",
+  "displayName": "Stock Market Agent",
+  "description": "VS Code chat agent for gathering and summarizing stock market data.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "stockMarketAgent",
+        "name": "stock",
+        "description": "Analyze a public company using market data and recent news.",
+        "isSticky": true
+      }
+    ],
+    "commands": [
+      {
+        "command": "stockMarketAgent.report",
+        "title": "Stock Market Agent: Create Report"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
